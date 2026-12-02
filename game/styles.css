@@ -1,0 +1,128 @@
+/* ANVIL WORDS — forge theme: charcoal, ember amber, steel. System fonts only,
+   no external requests. Layout is fixed at desktop size for readable screenshots. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #17110c radial-gradient(1200px 600px at 50% -10%, #3a2412 0%, #17110c 60%);
+  color: #f2e8d5;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 18px 24px 28px; }
+
+/* ---- top bar ---- */
+.topbar { display: flex; align-items: center; gap: 24px; margin-bottom: 16px; }
+.brand { font-size: 30px; font-weight: 800; letter-spacing: 2px; }
+.brand-mark {
+  background: linear-gradient(180deg, #ffb020, #ff7b00);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.timer { flex: 1; display: flex; align-items: center; gap: 12px; }
+.timer-track { flex: 1; height: 14px; background: #2a2118; border-radius: 7px; overflow: hidden; border: 1px solid #4a3823; }
+.timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #ffb020, #ff7b00); transition: width 0.2s linear; }
+.timer-bar.low { background: linear-gradient(90deg, #ff5a5a, #c81e1e); }
+.timer-seconds { font-size: 26px; font-weight: 800; min-width: 64px; text-align: right; }
+.score-box { text-align: right; }
+.score-label { display: block; font-size: 11px; letter-spacing: 2px; color: #c9a86a; }
+.score-value { font-size: 34px; font-weight: 800; line-height: 1; }
+
+/* ---- board ---- */
+.board { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+.play-area { background: rgba(0, 0, 0, 0.28); border: 1px solid #4a3823; border-radius: 14px; padding: 20px 22px; }
+.anvil-line { font-size: 17px; margin: 0 0 14px; color: #e8d9bd; }
+.anvil-badge {
+  display: inline-block; min-width: 30px; text-align: center; padding: 2px 8px;
+  background: linear-gradient(180deg, #ffb020, #ff7b00); color: #241300;
+  font-weight: 800; font-size: 19px; border-radius: 6px;
+}
+.tray {
+  min-height: 74px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: #100c08; border: 2px dashed #6b4d26; border-radius: 10px; margin-bottom: 16px; padding: 8px;
+}
+.tray-hint { color: #8a7a5e; font-size: 17px; }
+.tray-letter {
+  font-size: 44px; font-weight: 800; color: #ffd97a; min-width: 40px; text-align: center;
+}
+/* Live preview: what the word being built is worth, or why it will not forge. */
+.preview { min-height: 24px; text-align: center; font-size: 16px; margin-bottom: 12px; }
+.preview.good { color: #5ee6a0; font-weight: 700; }
+.preview.bad { color: #ff7d7d; }
+.preview.info { color: #8a7a5e; }
+.rack { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.tile {
+  width: 76px; height: 84px; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(180deg, #3a4150, #232833); color: #f2f4f8;
+  border: 2px solid #565e6e; font-family: inherit; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.08s ease, border-color 0.08s ease, opacity 0.15s ease;
+}
+.tile:hover { transform: translateY(-3px); border-color: #ffb020; }
+.tile-letter { font-size: 40px; font-weight: 800; }
+.tile-tag {
+  position: absolute; bottom: 4px; left: 0; right: 0; text-align: center;
+  font-size: 9px; font-weight: 800; letter-spacing: 2px; color: #ffd97a;
+}
+.tile.anvil {
+  background: linear-gradient(180deg, #ff9d00, #c85e00);
+  border-color: #ffd97a;
+  box-shadow: 0 0 22px rgba(255, 157, 0, 0.55);
+}
+.tile.anvil .tile-letter { color: #241300; }
+.tile.used { opacity: 0.25; transform: none; cursor: default; }
+.actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.btn {
+  font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 1px;
+  padding: 11px 18px; border-radius: 9px; cursor: pointer;
+  background: #2c3340; color: #f2f4f8; border: 2px solid #4d5568;
+}
+.btn:hover { border-color: #ffb020; }
+.btn.primary { background: linear-gradient(180deg, #ffb020, #ff7b00); color: #241300; border-color: #ffd97a; }
+.btn.danger { background: #3a1d1d; border-color: #7a3535; color: #ffb3b3; }
+.btn.big { font-size: 19px; padding: 14px 30px; }
+.feedback { min-height: 26px; text-align: center; font-size: 17px; margin: 0 0 10px; }
+.feedback.good { color: #5ee6a0; }
+.feedback.bad { color: #ff7d7d; }
+.feedback.info { color: #c9b892; }
+.combo { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #c9a86a; }
+.combo.hot { color: #ffb020; text-shadow: 0 0 14px rgba(255, 176, 32, 0.6); }
+
+/* ---- side panels ---- */
+.side { display: flex; flex-direction: column; gap: 16px; }
+.panel { background: rgba(0, 0, 0, 0.28); border: 1px solid #4a3823; border-radius: 14px; padding: 16px 18px; }
+.panel h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: 2px; color: #c9a86a; }
+.panel h2 .best { float: right; letter-spacing: 0; color: #e8d9bd; font-weight: 600; }
+.howto ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+.howto li { margin-bottom: 8px; }
+.controls { font-size: 13px; color: #a08d68; margin: 10px 0 0; }
+.words-list { list-style: none; margin: 0; padding: 0; min-height: 120px; }
+.words-list li {
+  display: flex; justify-content: space-between; padding: 6px 2px;
+  border-bottom: 1px solid #33291c; font-size: 16px;
+}
+.words-empty { color: #8a7a5e; }
+.played-word { font-weight: 800; letter-spacing: 2px; }
+.played-points { color: #5ee6a0; font-weight: 700; }
+
+/* ---- overlays ---- */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 10;
+  background: rgba(12, 8, 5, 0.82); align-items: center; justify-content: center;
+}
+body[data-screen="title"] #screen-title { display: flex; }
+body[data-screen="over"] #screen-over { display: flex; }
+.overlay-card {
+  width: 640px; max-width: calc(100vw - 48px); text-align: center;
+  background: #221a12; border: 2px solid #6b4d26; border-radius: 18px; padding: 34px 40px;
+}
+.overlay-card h1 { font-size: 52px; margin: 0 0 6px; letter-spacing: 3px; }
+.tagline { font-size: 18px; color: #c9b892; margin: 0 0 20px; }
+.rules { text-align: left; font-size: 17px; line-height: 1.55; margin-bottom: 22px; }
+.rules p { margin: 0 0 12px; }
+.tiny { font-size: 13px; color: #8a7a5e; margin: 16px 0 0; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 24px; }
+.results div { background: #17110c; border: 1px solid #4a3823; border-radius: 10px; padding: 12px; }
+.results dt { font-size: 12px; letter-spacing: 2px; color: #c9a86a; margin-bottom: 4px; }
+.results dd { margin: 0; font-size: 30px; font-weight: 800; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

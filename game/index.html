@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANVIL WORDS — forge words around the anvil letter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body data-screen="title">
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">ANVIL</span> WORDS</div>
+    <div class="timer" id="timer">
+      <div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+      <span class="timer-seconds" id="timer-seconds">90s</span>
+    </div>
+    <div class="score-box">
+      <span class="score-label">SCORE</span>
+      <span class="score-value" id="score-value">0</span>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="play-area">
+      <div class="anvil-line">This round's anvil letter: <span class="anvil-badge" id="anvil-letter">?</span> — every word must hold it.</div>
+      <div class="tray" id="tray" aria-live="polite"></div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+      <div class="rack" id="rack" aria-label="Letter rack"></div>
+      <div class="actions">
+        <button type="button" class="btn primary" data-action="submit">FORGE (Enter)</button>
+        <button type="button" class="btn" data-action="back">TAKE BACK</button>
+        <button type="button" class="btn" data-action="clear">CLEAR (Esc)</button>
+        <button type="button" class="btn danger" data-action="end">END ROUND</button>
+      </div>
+      <p class="feedback info" id="feedback" role="status"></p>
+      <div class="combo" id="combo-value">STREAK 0</div>
+    </section>
+
+    <aside class="side">
+      <section class="panel howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><strong>The twist:</strong> one glowing ANVIL letter sits in the middle of your rack. <strong>Every word must contain it.</strong></li>
+          <li>Click tiles or type letters to build a word (3–7 letters), then FORGE it.</li>
+          <li>Rare letters score more. Longer words earn a bonus. Three valid words in a row raise your combo multiplier.</li>
+          <li>A bad word breaks the combo and costs 3 seconds. You have 90 seconds — forge as many as you can.</li>
+        </ol>
+        <p class="controls">Keys: type letters · Enter forge · Backspace take back · Esc clear</p>
+      </section>
+      <section class="panel words-panel">
+        <h2>WORDS FORGED <span class="best">BEST: <span id="best-word">—</span></span></h2>
+        <ul class="words-list" id="words-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div class="overlay" id="screen-title">
+    <div class="overlay-card">
+      <h1><span class="brand-mark">ANVIL</span> WORDS</h1>
+      <p class="tagline">A 90-second word-forge sprint. One glowing letter rules them all.</p>
+      <div class="rules">
+        <p><strong>The twist:</strong> the anvil letter <strong id="title-anvil">?</strong> glows in the middle of your rack. <strong>Every word you forge must contain it.</strong></p>
+        <p>Build words of 3–7 letters from your 7 tiles. Rare letters score more, longer words earn a bonus, and three valid words in a row raise your combo multiplier. A bad word breaks the combo and costs 3 seconds.</p>
+        <p>Click tiles or type letters · <strong>Enter</strong> to forge · <strong>Backspace</strong> to take a tile back · <strong>Esc</strong> to clear.</p>
+      </div>
+      <button type="button" class="btn primary big" data-action="start">START FORGING</button>
+      <p class="tiny">90 seconds · no install · no network · just you and the anvil</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="screen-over">
+    <div class="overlay-card">
+      <h1>ROUND OVER</h1>
+      <p class="tagline">The forge cools. Here is what you made of it.</p>
+      <dl class="results">
+        <div><dt>FINAL SCORE</dt><dd id="final-score">0</dd></div>
+        <div><dt>WORDS FORGED</dt><dd id="final-words">0</dd></div>
+        <div><dt>BEST WORD</dt><dd id="final-best">—</dd></div>
+        <div><dt>BEST COMBO</dt><dd id="final-combo">—</dd></div>
+      </dl>
+      <button type="button" class="btn primary big" data-action="again">FORGE AGAIN (Enter)</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
